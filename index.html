@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmGuard UG 🌱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-farm-green { background-color: #2D5A27; }
+        .text-farm-green { color: #2D5A27; }
+        .border-farm-green { border-color: #2D5A27; }
+        .bg-earth { background-color: #F8F6F0; }
+        .accent-earth { background-color: #E8E2D0; }
+        
+        @keyframes pulse-green {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+        .listening { animation: pulse-green 1.5s infinite; background-color: #ef4444 !important; }
+    </style>
+</head>
+<body class="bg-earth text-gray-800 min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="bg-farm-green text-white py-10 px-4 text-center shadow-lg relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 100 C 20 0 50 0 100 100 Z" fill="white"></path>
+            </svg>
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-2 relative z-10">FarmGuard UG 🌱</h1>
+        <p class="text-lg md:text-xl opacity-90 font-medium relative z-10">Your AI Extension Officer • Photo + Voice + Resources</p>
+        <div class="mt-4 inline-block bg-white/20 backdrop-blur-sm px-6 py-2 rounded-full text-sm font-bold relative z-10 border border-white/30">
+            Build with AI Uganda – March 26, 2026
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 mt-8">
+        
+        <!-- Input Section -->
+        <section class="bg-white rounded-3xl shadow-2xl p-6 md:p-10 mb-8 border border-gray-100">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- District & Crop -->
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wider">District (Disitulikiti)</label>
+                        <select id="district" class="w-full p-4 rounded-2xl border-2 border-gray-100 focus:border-farm-green focus:ring-0 outline-none transition bg-gray-50 font-medium">
+                            <option value="">Select District</option>
+                            <option value="Kampala">Kampala</option>
+                            <option value="Wakiso">Wakiso</option>
+                            <option value="Mbarara">Mbarara</option>
+                            <option value="Gulu">Gulu</option>
+                            <option value="Mbale">Mbale</option>
+                            <option value="Kasese">Kasese</option>
+                            <option value="Lira">Lira</option>
+                            <option value="Masaka">Masaka</option>
+                            <option value="Iganga">Iganga</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wider">Crop (Ebirime)</label>
+                        <select id="crop" class="w-full p-4 rounded-2xl border-2 border-gray-100 focus:border-farm-green focus:ring-0 outline-none transition bg-gray-50 font-medium">
+                            <option value="">Select Crop</option>
+                            <option value="Maize">Maize (Kasooli)</option>
+                            <option value="Bananas">Bananas (Matooke)</option>
+                            <option value="Beans">Beans (Bijanjaalo)</option>
+                            <option value="Cassava">Cassava (Muwogo)</option>
+                            <option value="Coffee">Coffee (Mwanyi)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Photo Upload -->
+                <div class="flex flex-col items-center justify-center border-2 border-dashed border-gray-200 rounded-3xl p-6 bg-gray-50 hover:bg-gray-100 transition cursor-pointer relative group" onclick="document.getElementById('photoInput').click()">
+                    <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(this)">
+                    <div id="photoPlaceholder" class="text-center">
+                        <div class="bg-farm-green/10 p-4 rounded-full mb-3 group-hover:scale-110 transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-farm-green" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <p class="text-sm font-bold text-gray-600">Upload Photo</p>
+                        <p class="text-xs text-gray-400 mt-1">Tap to snap or select</p>
+                    </div>
+                    <div id="photoPreview" class="hidden w-full h-full absolute inset-0 rounded-3xl overflow-hidden">
+                        <img id="previewImg" src="" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 w-full bg-black/60 text-white text-[10px] py-1 text-center font-bold">Photo ready for analysis</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Symptoms & Audio -->
+            <div class="mb-8 relative">
+                <label class="block text-sm font-bold text-gray-700 mb-2 uppercase tracking-wider">Symptoms (Ebizibu)</label>
+                <div class="relative">
+                    <textarea id="symptoms" rows="4" placeholder="Describe what is wrong with your crop..." class="w-full p-5 rounded-2xl border-2 border-gray-100 focus:border-farm-green focus:ring-0 outline-none transition bg-gray-50 font-medium pr-16"></textarea>
+                    <button id="micBtn" class="absolute right-4 bottom-4 bg-farm-green text-white p-4 rounded-full shadow-lg hover:bg-green-800 transition transform active:scale-90 z-10">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                        </svg>
+                    </button>
+                </div>
+                <div id="micStatus" class="hidden absolute -bottom-6 left-2 text-[10px] font-bold text-red-500 animate-pulse">LISTENING... SPEAK NOW</div>
+            </div>
+
+            <!-- Resources -->
+            <div class="mb-10">
+                <label class="block text-sm font-bold text-gray-700 mb-4 uppercase tracking-wider">Resources (Ebikozesebwa)</label>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                    <label class="flex items-center space-x-3 cursor-pointer bg-gray-50 p-3 rounded-xl border border-gray-100 hover:border-farm-green transition">
+                        <input type="checkbox" class="w-5 h-5 text-green-600 rounded-lg" value="neem">
+                        <span class="text-sm font-semibold">Neem Trees</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer bg-gray-50 p-3 rounded-xl border border-gray-100 hover:border-farm-green transition">
+                        <input type="checkbox" class="w-5 h-5 text-green-600 rounded-lg" value="ash">
+                        <span class="text-sm font-semibold">Wood Ash</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer bg-gray-50 p-3 rounded-xl border border-gray-100 hover:border-farm-green transition">
+                        <input type="checkbox" class="w-5 h-5 text-green-600 rounded-lg" value="manure">
+                        <span class="text-sm font-semibold">Manure</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer bg-gray-50 p-3 rounded-xl border border-gray-100 hover:border-farm-green transition">
+                        <input type="checkbox" class="w-5 h-5 text-green-600 rounded-lg" value="plot">
+                        <span class="text-sm font-semibold">Small Plot</span>
+                    </label>
+                </div>
+                <input type="text" id="extraResources" placeholder="Other resources (e.g. labor, irrigation, fertilizer...)" class="w-full p-4 rounded-2xl border-2 border-gray-100 focus:border-farm-green focus:ring-0 outline-none transition bg-gray-50 font-medium">
+            </div>
+
+            <button id="getAdviceBtn" class="w-full bg-farm-green hover:bg-green-800 text-white font-bold py-5 rounded-2xl shadow-xl transform active:scale-95 transition flex items-center justify-center space-x-3 text-lg">
+                <span>Get Expert Advice</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </section>
+
+        <!-- Output Dashboard -->
+        <div id="dashboard" class="hidden space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-700">
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Diagnosis Card -->
+                <div class="md:col-span-2 bg-white rounded-3xl shadow-lg p-8 border-t-8 border-yellow-500">
+                    <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                        <span class="mr-3 text-2xl">🔍</span> Likely Diagnosis
+                    </h3>
+                    <div id="outDiagnosis" class="text-gray-700 leading-relaxed text-lg prose"></div>
+                </div>
+
+                <!-- Season Watch Card -->
+                <div class="bg-blue-600 rounded-3xl shadow-lg p-8 text-white flex flex-col justify-center">
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <span class="mr-3 text-2xl">🌧️</span> Season Watch
+                    </h3>
+                    <p id="outSeason" class="text-blue-50 font-medium leading-relaxed"></p>
+                    <div class="mt-6 pt-6 border-t border-blue-400/30 text-xs font-bold uppercase tracking-widest opacity-80">March–May 2026 Rainy Season</div>
+                </div>
+            </div>
+
+            <!-- Remedies Card -->
+            <div class="bg-white rounded-3xl shadow-lg p-8 border-t-8 border-green-600">
+                <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
+                    <span class="mr-3 text-2xl">🌿</span> Immediate Low-Cost Remedies
+                </h3>
+                <div id="outRemedies" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Schedule Card -->
+                <div class="bg-white rounded-3xl shadow-lg p-8 border-t-8 border-purple-600">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center">
+                        <span class="mr-3 text-2xl">📅</span> Climate-Smart Schedule
+                    </h3>
+                    <div id="outSchedule" class="space-y-4"></div>
+                </div>
+
+                <!-- Resilience Score Card -->
+                <div class="bg-white rounded-3xl shadow-lg p-8 border-t-8 border-orange-500 flex flex-col items-center text-center">
+                    <h3 class="text-xl font-bold text-gray-900 mb-6">Resilience Profile</h3>
+                    <div class="relative flex items-center justify-center mb-6">
+                        <svg class="w-40 h-40 transform -rotate-90">
+                            <circle class="text-gray-100" stroke-width="12" stroke="currentColor" fill="transparent" r="70" cx="80" cy="80" />
+                            <circle id="scoreCircle" class="text-orange-500 transition-all duration-1000 ease-out" stroke-width="12" stroke-dasharray="439.8" stroke-dashoffset="439.8" stroke-linecap="round" stroke="currentColor" fill="transparent" r="70" cx="80" cy="80" />
+                        </svg>
+                        <div class="absolute flex flex-col items-center">
+                            <span id="scoreText" class="text-5xl font-black text-gray-900">0</span>
+                            <span class="text-xs font-bold text-gray-400 uppercase">Score</span>
+                        </div>
+                    </div>
+                    <div class="w-full text-left">
+                        <p class="text-sm font-bold text-gray-400 uppercase tracking-widest mb-3">Top Micro-Action Today:</p>
+                        <div id="outMicroAction" class="text-orange-800 bg-orange-50 p-5 rounded-2xl font-bold border border-orange-100"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="mt-16 text-center text-gray-400 text-sm px-4 max-w-2xl mx-auto">
+        <div class="h-px bg-gray-200 w-full mb-8"></div>
+        <p class="mb-2">© 2026 FarmGuard UG Extension Services</p>
+        <p class="italic">Note: This demo uses pre-loaded logic for the buildathon. In production, this connects to the <strong>Gemini 3.1 Pro</strong> multimodal API for real-time photo and voice analysis.</p>
+        <!-- 
+            FUTURE INTEGRATION:
+            const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+            const response = await ai.models.generateContent({
+                model: "gemini-3.1-pro-preview",
+                contents: [ { parts: [ { text: prompt }, { inlineData: { data: base64Img, mimeType: "image/jpeg" } } ] } ]
+            });
+        -->
+    </footer>
+
+    <script>
+        // --- SPEECH RECOGNITION ---
+        const micBtn = document.getElementById('micBtn');
+        const symptomsArea = document.getElementById('symptoms');
+        const micStatus = document.getElementById('micStatus');
+        
+        let recognition;
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = true;
+            recognition.lang = 'en-US';
+
+            recognition.onstart = () => {
+                micBtn.classList.add('listening');
+                micStatus.classList.remove('hidden');
+            };
+
+            recognition.onresult = (event) => {
+                let interimTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        symptomsArea.value += event.results[i][0].transcript + ' ';
+                    } else {
+                        interimTranscript += event.results[i][0].transcript;
+                    }
+                }
+            };
+
+            recognition.onerror = (event) => {
+                console.error(event.error);
+                stopMic();
+            };
+
+            recognition.onend = () => {
+                stopMic();
+            };
+        }
+
+        function stopMic() {
+            micBtn.classList.remove('listening');
+            micStatus.classList.add('hidden');
+        }
+
+        micBtn.addEventListener('click', () => {
+            if (micBtn.classList.contains('listening')) {
+                recognition.stop();
+            } else {
+                if (recognition) recognition.start();
+                else alert('Speech recognition not supported in this browser.');
+            }
+        });
+
+        // --- PHOTO HANDLING ---
+        function handlePhoto(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('photoPlaceholder').classList.add('hidden');
+                    document.getElementById('photoPreview').classList.remove('hidden');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // --- DEMO RESPONSES ---
+        const demoResponses = {
+            "Maize": {
+                diagnosis: "Hello! Based on your photo showing **ragged holes** and **green frass** in the leaf funnels, this is a clear case of **Fall Armyworm (FAW)**. Confidence: 95%. <br><br>*Visual Clues:* The 'window-pane' feeding patterns on the younger leaves confirm early-stage larvae.",
+                remedies: [
+                    { name: "Wood Ash Funneling", desc: "Apply a pinch of dry wood ash directly into the funnel of each maize plant. This suffocates the larvae.", cost: 1, ease: 5 },
+                    { name: "Neem Leaf Extract", desc: "Pound 1kg of neem leaves, soak in 5L water for 12hrs. Strain and spray into funnels.", cost: 2, ease: 3 },
+                    { name: "Hand Picking", desc: "For small plots, manually remove and crush egg masses and larvae.", cost: 1, ease: 2 }
+                ],
+                schedule: [
+                    { day: "Days 1-3", task: "Apply wood ash to all affected plants immediately." },
+                    { day: "Week 1", task: "Scout the field every 3 days for new egg masses." },
+                    { day: "Week 2", task: "Intercrop with beans to confuse the moths." }
+                ],
+                resilience: 68,
+                microAction: "Apply wood ash to the funnels of at least 20 plants today.",
+                season: "March 2026: Rains are increasing. FAW spread is high. Avoid late planting which makes maize more vulnerable."
+            },
+            "Bananas": {
+                diagnosis: "Greetings. Your description of **wilting male buds** and **yellow ooze** when cut indicates **Banana Xanthomonas Wilt (BXW)**. Confidence: 90%. <br><br>*Alternative:* Fusarium Wilt (but ooze is specific to BXW).",
+                remedies: [
+                    { name: "Single Bud Removal", desc: "Remove male buds using a forked stick immediately after the last hand forms.", cost: 1, ease: 4 },
+                    { name: "Tool Sterilization", desc: "Sterilize all pangas with fire or Jik after every single plant.", cost: 2, ease: 3 },
+                    { name: "Rogueing", desc: "Cut and bury infected plants deep in the ground.", cost: 1, ease: 2 }
+                ],
+                schedule: [
+                    { day: "Day 1", task: "Sterilize all tools and remove male buds from healthy plants." },
+                    { day: "Week 1", task: "Identify and bury all plants showing symptoms." },
+                    { day: "Month 1", task: "Train neighbors on tool hygiene to prevent cross-farm spread." }
+                ],
+                resilience: 42,
+                microAction: "Sterilize your panga with fire before pruning any more trees today.",
+                season: "April 2026: Peak rains coming. BXW spreads faster in wet conditions via contaminated tools and insects."
+            },
+            "Cassava": {
+                diagnosis: "Hello. The **mottled, yellowish leaves** and **stunted growth** in your photo are classic signs of **Cassava Mosaic Disease (CMD)**. Confidence: 88%. <br><br>*Visual Clues:* Leaf distortion and reduced leaf size are prominent.",
+                remedies: [
+                    { name: "Resistant Varieties", desc: "Source NASE or NAROCASS cuttings for your next planting season.", cost: 3, ease: 2 },
+                    { name: "Rogueing", desc: "Uproot and burn infected plants to reduce whitefly spread.", cost: 1, ease: 3 },
+                    { name: "Clean Cuttings", desc: "Only use cuttings from plants that showed zero symptoms for 12 months.", cost: 1, ease: 4 }
+                ],
+                schedule: [
+                    { day: "Day 1", task: "Mark all infected plants with a red string/rag." },
+                    { day: "Week 1", task: "Uproot marked plants and burn them outside the field." },
+                    { day: "Next Season", task: "Coordinate with local extension for CMD-resistant cuttings." }
+                ],
+                resilience: 55,
+                microAction: "Uproot and burn the three most stunted cassava plants today.",
+                season: "March 2026: Whitefly populations are active. Early rains help cassava establish, but monitor for CMD spread."
+            },
+            "Coffee": {
+                diagnosis: "Greetings. **Sudden wilting** and **browning of leaves** on one side of the tree suggests **Coffee Wilt Disease (CWD)**. Confidence: 75%. <br><br>*Alternative:* Root rot due to waterlogging.",
+                remedies: [
+                    { name: "Stumping & Burning", desc: "Cut affected trees at the base and burn all parts. Do not move wood.", cost: 2, ease: 2 },
+                    { name: "Copper Fungicide", desc: "If available, apply copper-based spray to surrounding healthy trees.", cost: 4, ease: 3 },
+                    { name: "Drainage Trenches", desc: "Dig trenches to prevent water from sitting around roots during rains.", cost: 1, ease: 2 }
+                ],
+                schedule: [
+                    { day: "Day 1-2", task: "Dig drainage trenches to move excess rainwater away from coffee rows." },
+                    { day: "Week 1", task: "Stump and burn infected trees. Do not use for firewood." },
+                    { day: "Week 4", task: "Monitor surrounding trees for early yellowing." }
+                ],
+                resilience: 60,
+                microAction: "Dig a 1-foot deep drainage trench in the lowest part of your coffee plot today.",
+                season: "April 2026: Above-normal rainfall expected. High risk of CWD and root rot in low-lying areas."
+            },
+            "Beans": {
+                diagnosis: "Hello! The **yellowing leaves** and **stunted stems** in this wet weather point to **Bean Root Rot** or **Nutrient Leaching** due to heavy rain. Confidence: 80%.",
+                remedies: [
+                    { name: "Mounding Soil", desc: "Heap soil around the base of the stems to encourage new root growth.", cost: 1, ease: 4 },
+                    { name: "Manure Application", desc: "Apply well-rotted manure to replace leached nitrogen.", cost: 2, ease: 3 },
+                    { name: "Drainage", desc: "Improve water exit paths from the bean plot.", cost: 1, ease: 3 }
+                ],
+                schedule: [
+                    { day: "Day 1", task: "Clear any blocked water channels in the bean field." },
+                    { day: "Day 3", task: "Mound soil around the base of weak bean plants." },
+                    { day: "Week 2", task: "Apply a small amount of manure or ash if leaves remain yellow." }
+                ],
+                resilience: 72,
+                microAction: "Mound soil around at least 50 bean plants to help them recover from the rain.",
+                season: "March 2026: Rainy season is here. Beans are sensitive to 'wet feet'. Keep the soil well-drained."
+            }
+        };
+
+        // --- UI LOGIC ---
+        const btn = document.getElementById('getAdviceBtn');
+        const dashboard = document.getElementById('dashboard');
+
+        btn.addEventListener('click', () => {
+            const crop = document.getElementById('crop').value;
+            const district = document.getElementById('district').value;
+            
+            if (!crop || !district) {
+                alert('Please select both a District and a Crop.');
+                return;
+            }
+
+            btn.innerHTML = '<span>Analyzing Photo & Data...</span>';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const data = demoResponses[crop] || demoResponses['Maize'];
+                
+                document.getElementById('outDiagnosis').innerHTML = data.diagnosis;
+                document.getElementById('outSeason').innerHTML = data.season;
+                document.getElementById('outMicroAction').innerText = data.microAction;
+                
+                // Remedies
+                const remediesDiv = document.getElementById('outRemedies');
+                remediesDiv.innerHTML = '';
+                data.remedies.forEach(r => {
+                    remediesDiv.innerHTML += `
+                        <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100 hover:shadow-md transition">
+                            <div class="flex justify-between items-start mb-3">
+                                <h4 class="font-bold text-farm-green text-lg">${r.name}</h4>
+                                <div class="flex flex-col items-end space-y-1">
+                                    <span class="text-[10px] font-black uppercase tracking-tighter text-gray-400">Cost/Ease</span>
+                                    <div class="flex space-x-1">
+                                        <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-[10px] font-bold">C:${r.cost}</span>
+                                        <span class="bg-blue-100 text-blue-700 px-2 py-0.5 rounded text-[10px] font-bold">E:${r.ease}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-sm text-gray-600 leading-relaxed">${r.desc}</p>
+                        </div>
+                    `;
+                });
+
+                // Schedule
+                const scheduleDiv = document.getElementById('outSchedule');
+                scheduleDiv.innerHTML = '';
+                data.schedule.forEach(s => {
+                    scheduleDiv.innerHTML += `
+                        <div class="flex items-start space-x-4">
+                            <div class="bg-purple-100 text-purple-700 font-bold text-[10px] px-2 py-1 rounded-md whitespace-nowrap mt-1">${s.day}</div>
+                            <div class="text-sm text-gray-700 font-medium">${s.task}</div>
+                        </div>
+                    `;
+                });
+
+                // Resilience Score
+                const score = data.resilience;
+                document.getElementById('scoreText').innerText = score;
+                const circle = document.getElementById('scoreCircle');
+                const offset = 439.8 - (439.8 * score / 100);
+                circle.style.strokeDashoffset = offset;
+
+                dashboard.classList.remove('hidden');
+                btn.innerHTML = '<span>Get Expert Advice</span>';
+                btn.disabled = false;
+                
+                window.scrollTo({ top: dashboard.offsetTop - 40, behavior: 'smooth' });
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

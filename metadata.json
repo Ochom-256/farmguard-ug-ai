@@ -1,0 +1,5 @@
+{
+  "name": "FarmGuard UG",
+  "description": "AI Extension Officer for Ugandan Farmers - Photo, Voice, and Resource-aware agricultural advice.",
+  "requestFramePermissions": ["microphone"]
+}
